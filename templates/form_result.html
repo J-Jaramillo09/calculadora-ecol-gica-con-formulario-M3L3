@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Resultado del formulario{% endblock %}
+
+{% block content %}
+  <h1 class="main__title">Gracias por enviar el formulario</h1>
+
+  <ul class="main__list">
+    <li><strong>Nombre:</strong> {{ name }}</li>
+    <li><strong>Correo electrónico:</strong> {{ email }}</li>
+    <li><strong>Dirección:</strong> {{ address }}</li>
+    <li><strong>Fecha de envío:</strong> {{ date }}</li>
+  </ul>
+
+  {% if filename %}
+    <p>
+      <a class="main__link" href="{{ url_for('download_file',filename=filename ) }}">
+        Descargar datos enviados
+      </a>
+    </p>
+
+    <!-- TAREA: Crea el contenido de la página de resultado del formulario -->
+    <!-- Pistas:
+        - Muestra un título de agradecimiento por enviar el formulario
+        - Presenta los datos recibidos (nombre, correo, dirección, fecha) en una lista o párrafos
+        - Usa las variables que recibes desde Flask (por ejemplo: {{ name }}, {{ email }}, ...)
+        - Añade un enlace para descargar los datos si tienes la variable filename
+        - Usa clases como main__title y main__link para mantener el estilo
+        - Puedes inspirarte en otras plantillas del proyecto
+    -->
+    {% endif %}
+{% endblock %}
